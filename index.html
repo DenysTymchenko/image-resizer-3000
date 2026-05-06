@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image Resizer 3000</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <header class="app-header">
+          <div>
+            <p class="eyebrow">Local browser processing</p>
+            <h1 id="app-title">Image Resizer 3000</h1>
+          </div>
+          <div class="privacy-pill" aria-label="Backend status">
+            <span class="status-dot"></span>
+            No backend
+          </div>
+        </header>
+
+        <section class="drop-panel" id="drop-zone" tabindex="0" aria-label="Image upload area">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 16V4m0 0 4.25 4.25M12 4 7.75 8.25M4.75 14.5v2.75A2.75 2.75 0 0 0 7.5 20h9a2.75 2.75 0 0 0 2.75-2.75V14.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+            </svg>
+          </div>
+          <div class="drop-copy">
+            <h2>Drop images</h2>
+            <p>JPG, PNG, WebP, SVG, GIF, BMP</p>
+          </div>
+          <button class="button button-secondary" id="browse-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.75 6.75A2 2 0 0 1 6.75 4.75h3.4l2 2.25h5.1a2 2 0 0 1 2 2v8.25a2 2 0 0 1-2 2H6.75a2 2 0 0 1-2-2V6.75Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path>
+            </svg>
+            Choose images
+          </button>
+          <input id="file-input" type="file" accept="image/*,.svg,.bmp" multiple hidden>
+        </section>
+
+        <section class="controls" aria-label="Resize controls">
+          <div class="control-group">
+            <label for="resize-range">Resize percentage</label>
+            <div class="range-row">
+              <input id="resize-range" type="range" min="1" max="100" value="50">
+              <div class="number-field">
+                <input id="resize-input" type="number" min="1" max="100" value="50" inputmode="numeric">
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="button button-primary" id="resize-button" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.75 8.75v-2a2 2 0 0 1 2-2h2m6.5 0h2a2 2 0 0 1 2 2v2m0 6.5v2a2 2 0 0 1-2 2h-2m-6.5 0h-2a2 2 0 0 1-2-2v-2M9 9h6v6H9V9Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+              </svg>
+              Resize
+            </button>
+            <button class="button button-ghost" id="clear-button" type="button" disabled>
+              Clear
+            </button>
+          </div>
+        </section>
+
+        <section class="status-panel" aria-live="polite">
+          <div>
+            <span class="status-label">Status</span>
+            <p id="status-text">Waiting for images.</p>
+          </div>
+          <progress id="progress-bar" max="100" value="0" hidden></progress>
+        </section>
+
+        <section class="file-section" aria-label="Selected images">
+          <div class="section-heading">
+            <h2>Selected</h2>
+            <span id="source-count">0 files</span>
+          </div>
+          <div class="file-grid empty" id="source-list">
+            <p>No images selected.</p>
+          </div>
+        </section>
+
+        <section class="file-section" aria-label="Resized images">
+          <div class="section-heading">
+            <h2>Ready</h2>
+            <button class="button button-download" id="download-all-button" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4.75v10m0 0 4-4m-4 4-4-4M5 19.25h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+              </svg>
+              Download ZIP
+            </button>
+          </div>
+          <div class="file-grid empty" id="result-list">
+            <p>No resized images yet.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
